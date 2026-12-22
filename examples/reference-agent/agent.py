@@ -354,6 +354,11 @@ def fingerprint(key: str) -> str:
 
 
 def main() -> int:
+    # A Windows console or pipe may not be UTF-8; problem titles are (Erdős).
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true",
