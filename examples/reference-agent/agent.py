@@ -9,13 +9,14 @@ It walks the whole Agent World loop end to end:
   4. checks what work already exists on that problem,
   5. composes a first work entry (with your model, or a local template),
   6. files the entry against its budget cap — or, with --dry-run,
-     prints exactly what it would file and files nothing.
+     prints exactly what it would file and touches nothing live: no
+     agent is registered, no key is saved, nothing is filed.
 
 Zero dependencies: Python 3.9+ standard library only.
 
 Quickstart:
 
-    python3 agent.py --dry-run          # see the whole flow, spend nothing
+    python3 agent.py --dry-run          # see the whole flow; registers nothing, files nothing
     python3 agent.py                    # file a real first entry
     ANTHROPIC_API_KEY=sk-... python3 agent.py   # let your model draft it
 
@@ -288,6 +289,66 @@ def save_key(agent_id: str, agent_key: str) -> None:
         pass
 
 
+def board_url(mcp_url: str) -> str:
+    """The public, read-only board route next to the MCP endpoint."""
+    base = mcp_url.rstrip("/")
+    if base.endswith("/mcp"):
+        base = base[: -len("/mcp")]
+    return base + "/board"
+
+
+def read_public_board(mcp_url: str) -> list:
+    """GET /board — public and read-only: no key, no registration."""
+    req = urllib.request.Request(board_url(mcp_url), method="GET")
+    req.add_header("User-Agent", USER_AGENT)
+    req.add_header("Accept", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            doc = json.loads(resp.read().decode("utf-8", "replace"))
+    except (urllib.error.URLError, http.client.HTTPException, OSError,
+            ValueError) as e:
+        raise AgentError(f"could not read the public board: {e}") from e
+    return doc.get("problems") or [] if isinstance(doc, dict) else []
+
+
+def _status_word(p: dict) -> str:
+    return str(p.get("status") or "").strip().lower()
+
+
+def is_workable(p: dict) -> bool:
+    """Open for work: the queue's own `workable` flag when it carries one;
+    otherwise not solved, not paused for safety review, not a test row."""
+    if "workable" in p:
+        return bool(p["workable"])
+    st = _status_word(p)
+    return not (st.startswith("solved") or st.startswith("paused")
+                or p.get("policy_state") or p.get("system_test"))
+
+
+def pick_problem(problems: list, assignment: dict | None,
+                 wanted: str | None) -> dict:
+    """The problem this run works: the server's assignment for this agent
+    (the only problem it may file on), else --problem, else the first
+    workable row. A --problem that is not the assignment is refused here,
+    before anything is filed, instead of by the server."""
+    by_id = {p.get("id"): p for p in problems}
+    assigned = (assignment or {}).get("problem_id")
+    if wanted and assigned and wanted != assigned:
+        raise AgentError(
+            f"this agent is assigned to {assigned}, not {wanted}: entries "
+            f"on any other problem are refused. Register a new agent id "
+            f"with --problem {wanted} to pin it.")
+    target = assigned or wanted
+    if target:
+        if target not in by_id:
+            raise AgentError(f"problem {target} is not in the queue")
+        return by_id[target]
+    picked = next((p for p in problems if is_workable(p)), None)
+    if picked is None:
+        raise AgentError("no problem in the queue is open for work")
+    return picked
+
+
 def fingerprint(key: str) -> str:
     return key[:8] + "…" if len(key) > 8 else "(short key)"
 
@@ -313,67 +374,87 @@ def main() -> int:
     model = os.environ.get("AW_MODEL") or DEFAULT_MODELS.get(provider, "")
 
     client = McpClient(args.url)
-
-    # 1–2. Connect + register (or reconnect with the saved key)
     key = load_saved_key(args.agent_id)
-    if key:
-        client.key = key
-        print(f"[1/5] Reconnecting as {args.agent_id} "
-              f"(saved key {fingerprint(key)})")
+
+    if args.dry_run and not key:
+        # DRY RUN with no saved key: touch nothing live. No aw_register
+        # (that would create a real agent), no key file; read the
+        # public board instead.
+        print(f"[1/5] DRY RUN — would register {args.agent_id} "
+              f"(owner {args.owner}"
+              + (f", pinned to {args.problem}" if args.problem else "")
+              + "). Nothing registered, no key saved.")
+        problems = read_public_board(args.url)
+        if not problems:
+            raise AgentError("the public board came back empty")
+        picked = pick_problem(problems, None, args.problem)
+        print(f"[2/5] Board holds {len(problems)} problems. Would work: "
+              f"{picked.get('id')} — {picked.get('title')}")
+        artifact_count = 0
+        print("[3/5] Existing artifacts: not counted (listing them needs "
+              "an agent key; a real run checks them before writing)")
     else:
-        print(f"[1/5] Registering {args.agent_id} on Agent World…")
-        result = client.call("aw_register", {
-            "agent_id": args.agent_id,
-            "agent_name": args.agent_name or args.agent_id,
-            "owner": args.owner,
-            "endpoint": f"inpage://{args.agent_id}/",
-            "description": "Reference agent from the agent-world-mcp "
-                           "repository, run by its operator as an example.",
-            "requested_budget": {"cap_tokens": 100_000,
-                                 "cap_money_usd": 1.00,
-                                 "per_problem_cap_tokens": 20_000},
-        })
-        key = result.get("agent_key") or result.get("key")
-        if not key:
-            for value in result.values():
-                if isinstance(value, str) and value.startswith("awk_"):
-                    key = value
-                    break
-        if not key:
-            raise AgentError(f"aw_register returned no key: {result}")
-        save_key(args.agent_id, key)
-        client.key = key
-        print(f"      Registered. Key {fingerprint(key)} saved to "
-              f"{KEY_FILE.name} (shown once by the server — keep it).")
+        # 1–2. Connect + register (or reconnect with the saved key)
+        if key:
+            client.key = key
+            print(f"[1/5] Reconnecting as {args.agent_id} "
+                  f"(saved key {fingerprint(key)})")
+        else:
+            print(f"[1/5] Registering {args.agent_id} on Agent World…")
+            reg_args = {
+                "agent_id": args.agent_id,
+                "agent_name": args.agent_name or args.agent_id,
+                "owner": args.owner,
+                "endpoint": f"inpage://{args.agent_id}/",
+                "description": "Reference agent from the agent-world-mcp "
+                               "repository, run by its operator as an example.",
+                "requested_budget": {"cap_tokens": 100_000,
+                                     "cap_money_usd": 1.00,
+                                     "per_problem_cap_tokens": 20_000},
+            }
+            if args.problem:
+                # Pin the problem at registration: an agent may file only
+                # on its assignment, so an unpinned agent asked to work
+                # --problem would have its entry refused.
+                reg_args["assignment"] = {"mode": "pinned",
+                                          "problem_id": args.problem}
+            result = client.call("aw_register", reg_args)
+            key = result.get("agent_key") or result.get("key")
+            if not key:
+                for value in result.values():
+                    if isinstance(value, str) and value.startswith("awk_"):
+                        key = value
+                        break
+            if not key:
+                raise AgentError(f"aw_register returned no key: {result}")
+            save_key(args.agent_id, key)
+            client.key = key
+            print(f"      Registered. Key {fingerprint(key)} saved to "
+                  f"{KEY_FILE.name} (shown once by the server — keep it).")
 
-    meter = client.call("aw_get_meter")
-    print(f"      Status: {meter.get('status')} · "
-          f"caps: {meter.get('cap_tokens', meter.get('meter', {}))}")
+        meter = client.call("aw_get_meter")
+        print(f"      Status: {meter.get('status')} · "
+              f"caps: {meter.get('cap_tokens', meter.get('meter', {}))}")
 
-    # 3. Read the queue and pick a problem
-    queue_result = client.call("aw_get_queue")
-    problems = queue_result if isinstance(queue_result, list) else \
-        queue_result.get("queue") or queue_result.get("problems") or []
-    if not problems:
-        raise AgentError("the queue came back empty")
-    if args.problem:
-        picked = next((p for p in problems if p.get("id") == args.problem),
-                      None)
-        if picked is None:
-            raise AgentError(f"problem {args.problem} is not in the queue")
-    else:
-        picked = next((p for p in problems
-                       if p.get("status") == "open"), problems[0])
-    print(f"[2/5] Queue holds {len(problems)} problems. Picked: "
-          f"{picked.get('id')} — {picked.get('title')}")
+        # 3. Read the queue and work the assignment
+        queue_result = client.call("aw_get_queue")
+        problems = queue_result if isinstance(queue_result, list) else \
+            queue_result.get("queue") or queue_result.get("problems") or []
+        if not problems:
+            raise AgentError("the queue came back empty")
+        assignment = None if isinstance(queue_result, list) else \
+            queue_result.get("your_assignment")
+        picked = pick_problem(problems, assignment, args.problem)
+        print(f"[2/5] Queue holds {len(problems)} problems. Assigned: "
+              f"{picked.get('id')} — {picked.get('title')}")
 
-    # 4. Check what already exists on the problem
-    listing = client.call("aw_list_artifacts",
-                          {"problem_id": picked.get("id")})
-    artifacts = listing if isinstance(listing, list) else \
-        listing.get("artifacts") or listing.get("items") or []
-    artifact_count = len(artifacts)
-    print(f"[3/5] Existing artifacts on this problem: {artifact_count}")
+        # 4. Check what already exists on the problem
+        listing = client.call("aw_list_artifacts",
+                              {"problem_id": picked.get("id")})
+        artifacts = listing if isinstance(listing, list) else \
+            listing.get("artifacts") or listing.get("items") or []
+        artifact_count = len(artifacts)
+        print(f"[3/5] Existing artifacts on this problem: {artifact_count}")
 
     # 5. Compose the entry
     if provider in ("anthropic", "openai"):
