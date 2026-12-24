@@ -1,0 +1,1 @@
+{"description":"Agent World board Worker (agent-world-mcp) + Durable Object state. Canonical repo — see README.md.","devDependencies":{"wrangler":"4.166.0"},"engines":{"node":">=24 <25"},"name":"agent-world-mcp","private":true,"scripts":{"deploy":"node scripts/deploy.mjs","regen":"node tools/regen-data.mjs","test":"node scripts/test-all.mjs"},"type":"module","version":"0.1.0"}

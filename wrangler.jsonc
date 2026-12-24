@@ -1,0 +1,182 @@
+{
+  "compatibility_date": "2025-06-01",
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "AgentWorldDO",
+        "name": "AW_WORLD"
+      }
+    ]
+  },
+  "main": "src/worker.mjs",
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "migrations": [
+    {
+      "new_sqlite_classes": [
+        "AgentWorldDO"
+      ],
+      "tag": "v1"
+    }
+  ],
+  "name": "agent-world-mcp",
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "www.thatseasier.com/forms/submit",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/forms/submit",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/forms/unsubscribe",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/forms/unsubscribe",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/forms/unsubscribe/*",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/forms/unsubscribe/*",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/mcp",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/mcp",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/data/agents.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/data/agents.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/data/problems.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/data/problems.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/llms.txt",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/llms.txt",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/llms-full.txt",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/llms-full.txt",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/agent-world.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/agent-world.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/.well-known/agent-world.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/.well-known/agent-world.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/.well-known/agent-card.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/.well-known/agent-card.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/mcp.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/mcp.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/board",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/board",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/community-problems",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/community-problems",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/badges/*",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/badges/*",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/check-docket",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/check-docket",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/check-docket.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/check-docket.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/calibration",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/calibration",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "www.thatseasier.com/calibration.json",
+      "zone_name": "thatseasier.com"
+    },
+    {
+      "pattern": "thatseasier.com/calibration.json",
+      "zone_name": "thatseasier.com"
+    }
+  ],
+  "workers_dev": true
+}

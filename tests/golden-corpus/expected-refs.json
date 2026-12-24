@@ -1,0 +1,908 @@
+{
+ "case-01-andy-preregistration.json": [
+  {
+   "scheme": "url",
+   "id": "https://api.platform.opentargets.org/api/v4/graphql",
+   "ref": "https://api.platform.opentargets.org/api/v4/graphql"
+  }
+ ],
+ "case-02-andy-result-entry-1.json": [
+  {
+   "scheme": "pmid",
+   "id": "39024449",
+   "ref": "PMID:39024449"
+  },
+  {
+   "scheme": "pmid",
+   "id": "30621465",
+   "ref": "PMID:30621465"
+  },
+  {
+   "scheme": "pmid",
+   "id": "30507064",
+   "ref": "PMID:30507064"
+  },
+  {
+   "scheme": "pmid",
+   "id": "38321148",
+   "ref": "PMID:38321148"
+  },
+  {
+   "scheme": "pmid",
+   "id": "25707478",
+   "ref": "PMID:25707478"
+  },
+  {
+   "scheme": "pmid",
+   "id": "27043356",
+   "ref": "PMID:27043356"
+  }
+ ],
+ "case-03-andy-result-entry-2.json": [
+  {
+   "scheme": "pmid",
+   "id": "11385576",
+   "ref": "PMID 11385576"
+  },
+  {
+   "scheme": "pmid",
+   "id": "39028869",
+   "ref": "PMID 39028869"
+  },
+  {
+   "scheme": "pmid",
+   "id": "25329329",
+   "ref": "PMID 25329329"
+  },
+  {
+   "scheme": "pmid",
+   "id": "31774828",
+   "ref": "PMID 31774828"
+  }
+ ],
+ "case-04-pten-artifact.json": [
+  {
+   "scheme": "url",
+   "id": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000013-a-1/scores",
+   "ref": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000013-a-1/scores"
+  }
+ ],
+ "case-05-itp-artifact.json": [
+  {
+   "scheme": "url",
+   "id": "https://phenome.jax.org/getcurationfile?id=…&mode=download",
+   "ref": "https://phenome.jax.org/getcurationfile?id=…&mode=download"
+  }
+ ],
+ "case-06-kras-artifact.json": [
+  {
+   "scheme": "pmid",
+   "id": "25208345",
+   "ref": "PMID 25208345"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1021/jm500849z",
+   "ref": "10.1021/jm500849z"
+  },
+  {
+   "scheme": "pmid",
+   "id": "1311061",
+   "ref": "PubMed 1311061"
+  },
+  {
+   "scheme": "pmid",
+   "id": "7961102",
+   "ref": "PubMed 7961102"
+  },
+  {
+   "scheme": "pmid",
+   "id": "23425970",
+   "ref": "PMID 23425970"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.ejmech.2013.01.007",
+   "ref": "10.1016/j.ejmech.2013.01.007"
+  },
+  {
+   "scheme": "pmid",
+   "id": "39197251",
+   "ref": "PMID 39197251"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.ejmech.2024.116791",
+   "ref": "10.1016/j.ejmech.2024.116791"
+  },
+  {
+   "scheme": "pmid",
+   "id": "29028531",
+   "ref": "PMID 29028531"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.ejmech.2017.09.055",
+   "ref": "10.1016/j.ejmech.2017.09.055"
+  },
+  {
+   "scheme": "pmid",
+   "id": "33618157",
+   "ref": "PMID 33618157"
+  },
+  {
+   "scheme": "pmid",
+   "id": "19117761",
+   "ref": "PMID 19117761"
+  },
+  {
+   "scheme": "pmid",
+   "id": "32432867",
+   "ref": "PMID 32432867"
+  },
+  {
+   "scheme": "pmid",
+   "id": "27912174",
+   "ref": "PMID 27912174"
+  },
+  {
+   "scheme": "url",
+   "id": "https://www.ebi.ac.uk/chembl/assay_report_card/CHEMBL3384963",
+   "ref": "https://www.ebi.ac.uk/chembl/assay_report_card/CHEMBL3384963"
+  },
+  {
+   "scheme": "pmid",
+   "id": "21126027",
+   "ref": "PMID 21126027"
+  },
+  {
+   "scheme": "url",
+   "id": "https://clinicaltrials.gov/api/v2/studies",
+   "ref": "https://clinicaltrials.gov/api/v2/studies"
+  },
+  {
+   "scheme": "url",
+   "id": "https://www.ebi.ac.uk/chembl/api/utils/status",
+   "ref": "https://www.ebi.ac.uk/chembl/api/utils/status"
+  },
+  {
+   "scheme": "url",
+   "id": "https://download.open.fda.gov/drug/drugsfda/drug-drugsfda-0001-of-0001.json.zip",
+   "ref": "https://download.open.fda.gov/drug/drugsfda/drug-drugsfda-0001-of-0001.json.zip"
+  },
+  {
+   "scheme": "pmid",
+   "id": "27919655",
+   "ref": "PMID 27919655"
+  },
+  {
+   "scheme": "pmid",
+   "id": "40135521",
+   "ref": "PMID 40135521"
+  },
+  {
+   "scheme": "pmid",
+   "id": "9022795",
+   "ref": "PMID 9022795"
+  }
+ ],
+ "case-07-erdos-litcheck-entry.json": [
+  {
+   "scheme": "arxiv",
+   "id": "1903.08370",
+   "ref": "arXiv:1903.08370"
+  }
+ ],
+ "case-08-sens-artifact-paren-doi.json": [
+  {
+   "scheme": "pmid",
+   "id": "36638792",
+   "ref": "PMID:36638792"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2022.12.027",
+   "ref": "10.1016/j.cell.2022.12.027)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "33268865",
+   "ref": "PMID:33268865"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41586-020-2975-4",
+   "ref": "10.1038/s41586-020-2975-4)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "25931448",
+   "ref": "PMID:25931448"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1126/science.aaa1356",
+   "ref": "10.1126/science.aaa1356)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "6844925",
+   "ref": "PMID:6844925"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1126/science.6844925",
+   "ref": "10.1126/science.6844925)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "16009939",
+   "ref": "PMID:16009939"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1073/pnas.0500398102",
+   "ref": "10.1073/pnas.0500398102)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "719057",
+   "ref": "PMID:719057"
+  },
+  {
+   "scheme": "pmid",
+   "id": "508864",
+   "ref": "PMID:508864"
+  },
+  {
+   "scheme": "pmid",
+   "id": "6287455",
+   "ref": "PMID:6287455"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1073/pnas.79.13.3949",
+   "ref": "10.1073/pnas.79.13.3949)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "6796784",
+   "ref": "PMID:6796784"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/0047-6374(81)90080-4",
+   "ref": "10.1016/0047-6374(81)90080-4)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "30728521",
+   "ref": "PMID:30728521"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41586-018-0784-9",
+   "ref": "10.1038/s41586-018-0784-9)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "30853213",
+   "ref": "PMID:30853213"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cmet.2019.02.014",
+   "ref": "10.1016/j.cmet.2019.02.014)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "36610399",
+   "ref": "PMID:36610399"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2022.12.017",
+   "ref": "10.1016/j.cell.2022.12.017)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "19167330",
+   "ref": "PMID:19167330"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2008.11.037",
+   "ref": "10.1016/j.cell.2008.11.037)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "22300851",
+   "ref": "PMID:22300851"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1126/science.1217421",
+   "ref": "10.1126/science.1217421)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "23993091",
+   "ref": "PMID:23993091"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2013.07.037",
+   "ref": "10.1016/j.cell.2013.07.037)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "29217584",
+   "ref": "PMID:29217584"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1126/science.aao4426",
+   "ref": "10.1126/science.aao4426)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "35418684",
+   "ref": "PMID:35418684"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41586-022-04618-z",
+   "ref": "10.1038/s41586-022-04618-z)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "7031747",
+   "ref": "PMID:7031747"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1086/412317",
+   "ref": "10.1086/412317)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "25426837",
+   "ref": "PMID:25426837"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1056/nejmoa1408617",
+   "ref": "10.1056/NEJMoa1408617)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "25426838",
+   "ref": "PMID:25426838"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1056/nejmoa1409405",
+   "ref": "10.1056/NEJMoa1409405)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "16645051",
+   "ref": "PMID:16645051"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1126/science.1127168",
+   "ref": "10.1126/science.1127168)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "2342578",
+   "ref": "PMID:2342578"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/345458a0",
+   "ref": "10.1038/345458a0)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "23746838",
+   "ref": "PMID:23746838"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2013.05.039",
+   "ref": "10.1016/j.cell.2013.05.039)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "839803",
+   "ref": "PMID:839803"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/0022-5193(77)90356-3",
+   "ref": "10.1016/0022-5193(77)90356-3)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "33510441",
+   "ref": "PMID:33510441"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41580-020-00326-6",
+   "ref": "10.1038/s41580-020-00326-6)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "39866835",
+   "ref": "PMID:39866835"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1103/prxlife.2.023011",
+   "ref": "10.1103/prxlife.2.023011)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "26317470",
+   "ref": "PMID:26317470"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2015.07.047",
+   "ref": "10.1016/j.cell.2015.07.047)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "35449319",
+   "ref": "PMID:35449319"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1007/s11033-022-07219-1",
+   "ref": "10.1007/s11033-022-07219-1)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "19271225",
+   "ref": "PMID:19271225"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1007/s00401-009-0508-1",
+   "ref": "10.1007/s00401-009-0508-1)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "10066249",
+   "ref": "PMID:10066249"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1523/jneurosci.19-06-01959.1999",
+   "ref": "10.1523/JNEUROSCI.19-06-01959.1999)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "35046576",
+   "ref": "PMID:35046576"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41586-021-04295-4",
+   "ref": "10.1038/s41586-021-04295-4)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "13940312",
+   "ref": "PMID:13940312"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1073/pnas.49.4.517",
+   "ref": "10.1073/pnas.49.4.517)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "37419698",
+   "ref": "PMID:37419698"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.tig.2023.06.006",
+   "ref": "10.1016/j.tig.2023.06.006)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "42564700",
+   "ref": "PMID:42564700"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.isci.2026.116915",
+   "ref": "10.1016/j.isci.2026.116915)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "37922911",
+   "ref": "PMID:37922911"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.molcel.2023.10.004",
+   "ref": "10.1016/j.molcel.2023.10.004)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "33565261",
+   "ref": "PMID:33565261"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1002/wrna.1643",
+   "ref": "10.1002/wrna.1643)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "40456907",
+   "ref": "PMID:40456907"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41593-025-01952-z",
+   "ref": "10.1038/s41593-025-01952-z)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "37118553",
+   "ref": "PMID:37118553"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s43587-023-00393-2",
+   "ref": "10.1038/s43587-023-00393-2)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "33221958",
+   "ref": "PMID:33221958"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1007/s00404-020-05895-7",
+   "ref": "10.1007/s00404-020-05895-7)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "38446676",
+   "ref": "PMID:38446676"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1056/nejmoa2309822",
+   "ref": "10.1056/NEJMoa2309822)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "39901044",
+   "ref": "PMID:39901044"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41591-024-03453-1",
+   "ref": "10.1038/s41591-024-03453-1)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "40011765",
+   "ref": "PMID:40011765"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41586-025-08589-9",
+   "ref": "10.1038/s41586-025-08589-9)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "37196119",
+   "ref": "PMID:37196119"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.14336/ad.2023.0131",
+   "ref": "10.14336/AD.2023.0131)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "7024999",
+   "ref": "PMID:7024999"
+  },
+  {
+   "scheme": "pmid",
+   "id": "33543010",
+   "ref": "PMID:33543010"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.mbplus.2019.100013",
+   "ref": "10.1016/j.mbplus.2019.100013)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "25600701",
+   "ref": "PMID:25600701"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.jdiacomp.2014.12.011",
+   "ref": "10.1016/j.jdiacomp.2014.12.011)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "6779377",
+   "ref": "PMID:6779377"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1126/science.6779377",
+   "ref": "10.1126/science.6779377)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "448180",
+   "ref": "PMID:448180"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1111/1523-1747.ep12532769",
+   "ref": "10.1111/1523-1747.ep12532769)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "658670",
+   "ref": "PMID:658670"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1159/000212268",
+   "ref": "10.1159/000212268)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "381793",
+   "ref": "PMID:381793"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/0047-6374(79)90019-8",
+   "ref": "10.1016/0047-6374(79)90019-8)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "274711",
+   "ref": "PMID:274711"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1073/pnas.75.3.1204",
+   "ref": "10.1073/pnas.75.3.1204)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "4522802",
+   "ref": "PMID:4522802"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1073/pnas.71.3.914",
+   "ref": "10.1073/pnas.71.3.914)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "31413369",
+   "ref": "PMID:31413369"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41586-019-1484-9",
+   "ref": "10.1038/s41586-019-1484-9)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "42393307",
+   "ref": "PMID:42393307"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s43587-026-01159-2",
+   "ref": "10.1038/s43587-026-01159-2)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "40884795",
+   "ref": "PMID:40884795"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.celrep.2025.116207",
+   "ref": "10.1016/j.celrep.2025.116207)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "942522",
+   "ref": "PMID:942522"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/0021-9150(76)90082-4",
+   "ref": "10.1016/0021-9150(76)90082-4)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "6907613",
+   "ref": "PMID:6907613"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/0047-6374(80)90001-9",
+   "ref": "10.1016/0047-6374(80)90001-9)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "9428525",
+   "ref": "PMID:9428525"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/s0092-8674(00)80493-6",
+   "ref": "10.1016/s0092-8674(00)80493-6)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "22706794",
+   "ref": "PMID:22706794"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1002/bies.201200037",
+   "ref": "10.1002/bies.201200037)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "529837",
+   "ref": "PMID:529837"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/0047-6374(79)90012-5",
+   "ref": "10.1016/0047-6374(79)90012-5)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "529838",
+   "ref": "PMID:529838"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/0047-6374(79)90013-7",
+   "ref": "10.1016/0047-6374(79)90013-7)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "10911963",
+   "ref": "PMID:10911963"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1111/j.1749-6632.2000.tb06651.x",
+   "ref": "10.1111/j.1749-6632.2000.tb06651.x)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "30065258",
+   "ref": "PMID:30065258"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41569-018-0064-2",
+   "ref": "10.1038/s41569-018-0064-2)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "31806905",
+   "ref": "PMID:31806905"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1038/s41591-019-0675-0",
+   "ref": "10.1038/s41591-019-0675-0)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "36599349",
+   "ref": "PMID:36599349"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2022.11.001",
+   "ref": "10.1016/j.cell.2022.11.001)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "28512250",
+   "ref": "PMID:28512250"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1042/bcj20160510",
+   "ref": "10.1042/BCJ20160510)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "24360282",
+   "ref": "PMID:24360282"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.cell.2013.11.037",
+   "ref": "10.1016/j.cell.2013.11.037)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "29996134",
+   "ref": "PMID:29996134"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1159/000490349",
+   "ref": "10.1159/000490349)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "41360293",
+   "ref": "PMID:41360293"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.arr.2025.102986",
+   "ref": "10.1016/j.arr.2025.102986)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "30359579",
+   "ref": "PMID:30359579"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1016/j.abb.2018.10.013",
+   "ref": "10.1016/j.abb.2018.10.013)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "42305091",
+   "ref": "PMID:42305091"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1161/circulationaha.125.078376",
+   "ref": "10.1161/CIRCULATIONAHA.125.078376)"
+  },
+  {
+   "scheme": "pmid",
+   "id": "6257558",
+   "ref": "PMID:6257558"
+  },
+  {
+   "scheme": "pmid",
+   "id": "6243146",
+   "ref": "PMID:6243146"
+  },
+  {
+   "scheme": "doi",
+   "id": "10.1093/geronj/35.1.45",
+   "ref": "10.1093/geronj/35.1.45)"
+  }
+ ]
+}
