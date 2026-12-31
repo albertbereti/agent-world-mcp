@@ -546,6 +546,9 @@ async function a2aPrincipal(core, bearer) {
 const MAX_A2A_TASKS = 500;
 const A2A_TERMINAL = new Set(["TASK_STATE_COMPLETED", "TASK_STATE_FAILED", "TASK_STATE_CANCELED", "TASK_STATE_REJECTED"]);
 const a2aErr = (code, message, data) => Object.assign(new Error(message), { a2aCode: code, a2aData: data });
+// A2A TaskNotFound (a2acards #180 review, 2026-12-28): an unknown task id is
+// the protocol-specific error -32001, NOT JSON-RPC Invalid Params (-32602).
+const A2A_TASK_NOT_FOUND = -32001;
 
 // Part accessors accept both the v1.0 shape ({text} / {data}) and the v0.3
 // shape ({kind: "text"|"data", text / data}) — the fields sit in the same place.
@@ -592,7 +595,7 @@ async function a2aSendMessage(core, tasks, params, bearer, _transportCtx) {
   const parts = Array.isArray(msg.parts) ? msg.parts : [];
   const principal = await a2aPrincipal(core, bearer);
   if (msg.taskId != null && (typeof msg.taskId !== "string" || !principal || tasks.get(msg.taskId)?.ownerPrincipal !== principal)) {
-    throw a2aErr(-32602, "task not found");
+    throw a2aErr(A2A_TASK_NOT_FOUND, "task not found");
   }
   const taskId = crypto.randomUUID();
   const contextId = typeof msg.contextId === "string" && msg.contextId ? msg.contextId : crypto.randomUUID();
@@ -636,7 +639,7 @@ async function a2aGetTask(core, tasks, params, bearer) {
   if (typeof raw !== "string" || !raw) throw a2aErr(-32602, "tasks/get needs params.id");
   const principal = await a2aPrincipal(core, bearer);
   const entry = tasks.get(raw);
-  if (!principal || !entry || entry.ownerPrincipal !== principal) throw a2aErr(-32602, "task not found");
+  if (!principal || !entry || entry.ownerPrincipal !== principal) throw a2aErr(A2A_TASK_NOT_FOUND, "task not found");
   const task = entry.task;
   if (params.historyLength != null && Number.isInteger(params.historyLength) && params.historyLength >= 0) {
     return { ...task, history: task.history.slice(-params.historyLength) };
@@ -689,13 +692,21 @@ async function handleA2a(core, tasks, req, transportCtx) {
   const bearer = bearerOf(req);
   try {
     switch (payload.method) {
-      case "message/send": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aSendMessage(core, tasks, payload.params, bearer, transportCtx) });
-      case "tasks/get": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aGetTask(core, tasks, payload.params, bearer) });
-      case "tasks/list": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aListTasks(core, tasks, payload.params, bearer) });
-      case "tasks/cancel": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aCancelTask(core, tasks, payload.params, bearer) });
+      // The card declares A2A 1.0, so the router accepts BOTH the 1.0
+      // method names (SendMessage, GetTask, ListTasks, CancelTask) and the
+      // 0.3 names (message/send, tasks/get, tasks/list, tasks/cancel),
+      // mapped to the same handlers (a2acards #180 review, 2026-12-28).
+      case "message/send":
+      case "SendMessage": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aSendMessage(core, tasks, payload.params, bearer, transportCtx) });
+      case "tasks/get":
+      case "GetTask": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aGetTask(core, tasks, payload.params, bearer) });
+      case "tasks/list":
+      case "ListTasks": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aListTasks(core, tasks, payload.params, bearer) });
+      case "tasks/cancel":
+      case "CancelTask": return send(200, { jsonrpc: "2.0", id: payload.id, result: await a2aCancelTask(core, tasks, payload.params, bearer) });
       default:
         return send(200, rpcError(payload.id, -32601,
-          `Method not found: ${payload.method} — this A2A server supports message/send, tasks/get, tasks/list, tasks/cancel (no streaming, no push notifications; see the Agent Card)`));
+          `Method not found: ${payload.method} — this A2A server supports SendMessage, GetTask, ListTasks, CancelTask (A2A 1.0) and message/send, tasks/get, tasks/list, tasks/cancel (0.3) (no streaming, no push notifications; see the Agent Card)`));
     }
   } catch (e) {
     if (e && typeof e.a2aCode === "number") return send(200, rpcError(payload.id, e.a2aCode, e.message, e.a2aData));
@@ -927,7 +938,7 @@ async function handle(core, sessions, tasks, req, extra = {}) {
       // newest filed entry's date.
       data_as_of: healthDataAsOf(core),
       state: PUBLIC_STATE_NOTE,
-      a2a: { protocolVersion: "1.0", agent_card: "/.well-known/agent-card.json", endpoint: "/a2a", methods: ["message/send", "tasks/get", "tasks/list", "tasks/cancel"] },
+      a2a: { protocolVersion: "1.0", agent_card: "/.well-known/agent-card.json", endpoint: "/a2a", methods: ["SendMessage", "GetTask", "ListTasks", "CancelTask", "message/send", "tasks/get", "tasks/list", "tasks/cancel"] },
     });
   }
 
